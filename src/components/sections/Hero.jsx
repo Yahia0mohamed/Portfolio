@@ -20,10 +20,10 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="min-h-screen flex flex-col-reverse md:flex-row items-center justify-center gap-8 md:gap-16 bg-bg text-txt px-4 sm:px-6 pt-24 md:pt-0"
+      className="min-h-screen flex flex-col-reverse md:flex-row items-center justify-center gap-8 md:gap-16 bg-bg text-txt px-4 sm:px-6"
     >
       {/* Text */}
-      <div className="text-center md:text-left max-w-xl w-full">
+      <div className="text-center lg:text-left max-w-xl w-full">
         <h1
           ref={addToRefs}
           className="text-3xl sm:text-4xl md:text-6xl font-bold text-p"
@@ -71,7 +71,7 @@ const Hero = () => {
           ref={imageRef}
           src={personalInfo.image}
           alt={personalInfo.name}
-          className="w-50 h-50 sm:w-60 sm:h-60 md:w-[400px] md:h-[400px] rounded-full object-cover shadow-lg border-4 border-p"
+          className="w-60 h-60 md:w-[400px] md:h-[400px] rounded-full object-cover shadow-lg border-4 border-p"
         />
       </div>
     </section>

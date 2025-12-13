@@ -1,14 +1,17 @@
-import React, { useRef, useEffect } from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { personalInfo } from "../../data/portfolio";
 import { gsap } from "gsap";
 import { Mail, Github, Linkedin } from "lucide-react";
+import emailjs from "@emailjs/browser";
 
 const Contact = () => {
   const sectionRef = useRef(null);
   const itemsRef = useRef([]);
+  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
-    itemsRef.current = []; // reset refs
+    itemsRef.current = [];
 
     gsap.fromTo(
       sectionRef.current,
@@ -36,9 +39,35 @@ const Contact = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert("📨 Message sent! (You can connect this to EmailJS or your backend)");
+    setIsSending(true);
+
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          time: new Date().toLocaleString(),
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
+
+      alert("✅ Message sent successfully!");
+      setFormData({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error(error);
+      alert("❌ Failed to send message. Try again.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -47,10 +76,7 @@ const Contact = () => {
       id="contact"
       className="min-h-[70vh] flex flex-col justify-center items-center px-6 py-16 bg-bg text-txt"
     >
-      <h2
-        ref={addToRefs}
-        className="text-4xl md:text-4xl font-bold text-p mb-4"
-      >
+      <h2 ref={addToRefs} className="text-4xl md:text-4xl font-bold text-p mb-4">
         Let’s Connect
       </h2>
       <p ref={addToRefs} className="text-center text-s max-w-lg mb-8">
@@ -58,9 +84,7 @@ const Contact = () => {
         talking tech. Drop me a message and let’s build something amazing.
       </p>
 
-      {/* Contact Form */}
       <form
-        ref={addToRefs}
         onSubmit={handleSubmit}
         className="w-full max-w-lg bg-secondary/20 p-6 rounded-lg shadow-lg border border-secondary/30"
       >
@@ -68,6 +92,9 @@ const Contact = () => {
           <label className="block text-sm font-medium mb-2 text-p">Name</label>
           <input
             type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
             required
             className="w-full px-4 py-2 rounded-lg bg-bg text-txt border border-secondary/40 focus:border-a focus:outline-none"
             placeholder="Your Name"
@@ -78,6 +105,9 @@ const Contact = () => {
           <label className="block text-sm font-medium mb-2 text-p">Email</label>
           <input
             type="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
             required
             className="w-full px-4 py-2 rounded-lg bg-bg text-txt border border-secondary/40 focus:border-a focus:outline-none"
             placeholder="you@example.com"
@@ -85,10 +115,11 @@ const Contact = () => {
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm font-medium mb-2 text-p">
-            Message
-          </label>
+          <label className="block text-sm font-medium mb-2 text-p">Message</label>
           <textarea
+            name="message"
+            value={formData.message}
+            onChange={handleChange}
             required
             rows="5"
             className="w-full px-4 py-2 rounded-lg bg-bg text-txt border border-secondary/40 focus:border-a focus:outline-none"
@@ -98,9 +129,10 @@ const Contact = () => {
 
         <button
           type="submit"
-          className="w-full bg-a text-bg py-3 rounded-lg font-semibold hover:bg-p transition"
+          disabled={isSending}
+          className="w-full bg-a text-bg py-3 rounded-lg font-semibold hover:bg-p transition disabled:opacity-50"
         >
-          Send Message
+          {isSending ? "Sending..." : "Send Message"}
         </button>
       </form>
 

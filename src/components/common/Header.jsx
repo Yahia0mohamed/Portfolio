@@ -23,7 +23,7 @@ const Header = () => {
 
   const menuItems = [
     { name: "Home", href: "#home" },
-    {name: "Experience", href: "#experience" },
+    { name: "Experience", href: "#experience" },
     { name: "About", href: "#about" },
     { name: "Projects", href: "#projects" },
     { name: "Contact", href: "#contact" },
@@ -37,7 +37,6 @@ const Header = () => {
 
   useEffect(() => {
     const initAnimations = () => {
-
       // Initial states
       gsap.set(headerRef.current, { y: -80, opacity: 0, scale: 0.9 });
       gsap.set(logoRef.current, { scale: 0, rotation: -120 });
@@ -212,9 +211,20 @@ const Header = () => {
     <>
       <header
         ref={headerRef}
-        className="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-full max-w-6xl px-4"
+        className="fixed top-3 sm:top-4
+    left-1/2 -translate-x-1/2
+    z-50
+    w-[calc(100%-1rem)]
+    sm:w-[calc(100%-2rem)]
+    max-w-6xl"
       >
-        <div className="bg-bg/80 text-txt relative px-6 py-4 rounded-4xl">
+        <div
+          className="bg-bg/80 text-txt relative
+  w-full
+  px-4 py-3
+  sm:px-6 sm:py-4
+  rounded-4xl"
+        >
           <div className="flex items-center justify-between">
             {/* Logo */}
             <div
@@ -290,7 +300,11 @@ const Header = () => {
       {/* Mobile Menu */}
       <div
         ref={mobileMenuRef}
-        className="fixed top-24 left-1/2 transform -translate-x-1/2 z-40 md:hidden w-full max-w-md px-4"
+        className="fixed top-24
+    left-1/2 -translate-x-1/2
+    z-40 md:hidden
+    w-[calc(100%-1rem)]
+    max-w-sm"
         style={{ display: "none" }}
       >
         <div className="bg-bg/90 backdrop-blur-xl border border-s/30 rounded-2xl shadow-2xl shadow-bg/40">
