@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Yahia Mohamed",
   role: "Junior Software Engineer",
-  role_description: "Frontend Engineer at Geidea",
+  role_description: "Software Engineer at Geidea",
   bio: "Junior Software Engineer passionate about building intelligent, AI‑driven solutions and sleek web apps — always learning, innovating, and pushing my coding skills further.",
   email: "yahia.edu500@gmail.com",
   github: "https://github.com/Yahia0mohamed",
@@ -70,11 +70,18 @@ export const projects = [
 
 export const experience = [
   {
+    role: "Software Engineer",
+    company: "Geidea",
+    period: "Feb 2025 — Present",
+    description:
+      "Working on a multi-tenant Fin-Tech platform, shipping production-grade features across our portals. Designed and integrated scalable Angular services and route guards to enforce role-based access control and roles isolation.",
+  },
+  {
     role: "Frontend Engineering Intern",
     company: "Geidea",
-    period: "Sep 2025 — Present",
+    period: "Sep 2025 — Feb 2025",
     description:
-      "Improved Angular build performance by 41% through lazy loading and optimization. Built delta features and UI components to align modern Angular SPA with legacy systems. Supported micro-frontend to SPA transition while refactoring modules for better maintainability.",
+      "Improved Angular build performance by 51% through lazy loading, removing unused modules, and reducing bundle size. Led and owned the micro-frontend to SPA migration, successfully upgrading Angular from v16 to v18, optimizing the build time to achieve a 45% faster build time, reducing over-engineering, and enhancing runtime performance and developer productivity by 30%. Built delta features and UI components to align a modern Angular SPA with a legacy system, reducing inconsistencies during consolidation. sRefactored unstructured modules, improving maintainability and feature stability.",
   },
   {
     role: "Software Engineer",
