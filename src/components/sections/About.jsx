@@ -1,6 +1,6 @@
 // src/components/About.jsx
 import React, { useEffect, useRef } from "react";
-import { FaReact, FaPython, FaGitAlt, FaHtml5 } from "react-icons/fa";
+import { FaReact, FaPython, FaGitAlt, FaHtml5, FaCss3 } from "react-icons/fa";
 import {
   SiJavascript,
   SiTailwindcss,
@@ -18,7 +18,6 @@ import {
   SiGithubactions,
   SiAngular,
   SiTypescript,
-  SiCss3,
   SiRedux,
   SiNgrx,
   SiDotnet,
@@ -29,7 +28,7 @@ import { personalInfo } from "../../data/portfolio";
 const skills = [
   // Frontend
   { icon: <FaHtml5 />, label: "HTML" },
-  { icon: <SiCss3 />, label: "CSS" },
+  { icon: <FaCss3 />, label: "CSS" },
   { icon: <FaReact />, label: "React" },
   { icon: <SiAngular />, label: "Angular" },
   { icon: <SiRedux />, label: "Redux" },
