@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { personalInfo } from "../../data/portfolio";
 import { animateStaggerFadeUp, animateScaleIn } from "../../utils/animations";
 
@@ -69,10 +70,13 @@ const Hero = () => {
 
       {/* Image */}
       <div className="shrink-0">
-        <img
+        <Image
           ref={imageRef}
           src={personalInfo.image}
           alt={personalInfo.name}
+          width={400}
+          height={400}
+          priority
           className="w-60 h-60 md:w-[400px] md:h-[400px] rounded-full object-cover shadow-lg border-4 border-p"
         />
       </div>

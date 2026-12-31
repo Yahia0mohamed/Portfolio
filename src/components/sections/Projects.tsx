@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Image from "next/image";
 import { projects } from "../../data/portfolio";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -56,9 +57,11 @@ const Projects = () => {
           >
             <div className="bg-p">
               {project.image && (
-                <img
+                <Image
                   src={project.image}
                   alt={project.title}
+                  width={640}
+                  height={360}
                   className="w-full h-48 object-cover"
                 />
               )}
