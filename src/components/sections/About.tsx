@@ -1,3 +1,5 @@
+"use client";
+
 // src/components/About.jsx
 import React, { useEffect, useRef } from "react";
 import { FaReact, FaPython, FaGitAlt, FaHtml5, FaCss3 } from "react-icons/fa";
@@ -62,9 +64,9 @@ const skills = [
 ];
 
 const About = () => {
-  const sectionRef = useRef(null);
-  const textRef = useRef(null);
-  const skillsRef = useRef([]);
+  const sectionRef = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLDivElement>(null);
+  const skillsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     skillsRef.current = [];
@@ -92,7 +94,7 @@ const About = () => {
     );
   }, []);
 
-  const addSkillRef = (el) => {
+  const addSkillRef = (el: HTMLDivElement | null) => {
     if (el && !skillsRef.current.includes(el)) {
       skillsRef.current.push(el);
     }

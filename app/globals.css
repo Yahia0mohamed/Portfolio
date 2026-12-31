@@ -7,3 +7,12 @@
   --color-s: oklch(46.27% 0.037 119.72);
   --color-a: oklch(66.24% 0.051 125.96);
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-txt);
+}

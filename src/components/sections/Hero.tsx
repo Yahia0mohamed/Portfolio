@@ -1,12 +1,14 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { personalInfo } from "../../data/portfolio";
 import { animateStaggerFadeUp, animateScaleIn } from "../../utils/animations";
 
 const Hero = () => {
-  const textRefs = useRef([]);
-  const imageRef = useRef(null);
+  const textRefs = useRef<(HTMLElement | null)[]>([]);
+  const imageRef = useRef<HTMLImageElement>(null);
 
-  const addToRefs = (el) => {
+  const addToRefs = (el: HTMLElement | null) => {
     if (el && !textRefs.current.includes(el)) {
       textRefs.current.push(el);
     }
@@ -28,7 +30,7 @@ const Hero = () => {
           ref={addToRefs}
           className="text-3xl sm:text-4xl md:text-6xl font-bold text-p"
         >
-          Hi, I'm {personalInfo.name}
+          Hi, I&apos;m {personalInfo.name}
         </h1>
         <h2
           ref={addToRefs}

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useRef, useEffect, useState } from "react";
 import { personalInfo } from "../../data/portfolio";
 import { gsap } from "gsap";
@@ -5,8 +7,8 @@ import { Mail, Github, Linkedin } from "lucide-react";
 import emailjs from "@emailjs/browser";
 
 const Contact = () => {
-  const sectionRef = useRef(null);
-  const itemsRef = useRef([]);
+  const sectionRef = useRef<HTMLElement>(null);
+  const itemsRef = useRef<(HTMLElement | null)[]>([]);
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [isSending, setIsSending] = useState(false);
 
@@ -33,31 +35,33 @@ const Contact = () => {
     );
   }, []);
 
-  const addToRefs = (el) => {
+  const addToRefs = (el: HTMLElement | null) => {
     if (el && !itemsRef.current.includes(el)) {
       itemsRef.current.push(el);
     }
   };
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSending(true);
 
     try {
       await emailjs.send(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "",
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "",
         {
           name: formData.name,
           email: formData.email,
           message: formData.message,
           time: new Date().toLocaleString(),
         },
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? ""
       );
 
       alert("✅ Message sent successfully!");
@@ -121,7 +125,7 @@ const Contact = () => {
             value={formData.message}
             onChange={handleChange}
             required
-            rows="5"
+            rows={5}
             className="w-full px-4 py-2 rounded-lg bg-bg text-txt border border-secondary/40 focus:border-a focus:outline-none"
             placeholder="Your message..."
           ></textarea>

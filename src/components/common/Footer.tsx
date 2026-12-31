@@ -1,11 +1,13 @@
+"use client";
+
 import React, { useEffect, useRef } from "react";
 import { personalInfo } from "../../data/portfolio";
 import { gsap } from "gsap";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 const Footer = () => {
-  const footerRef = useRef(null);
-  const linksRef = useRef([]);
+  const footerRef = useRef<HTMLElement>(null);
+  const linksRef = useRef<(HTMLAnchorElement | null)[]>([]);
 
   useEffect(() => {
     linksRef.current = []; // reset refs
@@ -23,7 +25,7 @@ const Footer = () => {
     );
   }, []);
 
-  const addToRefs = (el) => {
+  const addToRefs = (el: HTMLAnchorElement | null) => {
     if (el && !linksRef.current.includes(el)) {
       linksRef.current.push(el);
     }

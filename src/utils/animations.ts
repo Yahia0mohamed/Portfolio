@@ -1,6 +1,12 @@
 import { gsap } from "gsap";
 
-export const animateStaggerFadeUp = (elements, delay = 0.3, stagger = 0.2) => {
+type AnimationTarget = Element | null | undefined;
+
+export const animateStaggerFadeUp = (
+  elements: AnimationTarget[],
+  delay = 0.3,
+  stagger = 0.2
+): void => {
   if (!elements || elements.length === 0) return;
   gsap.fromTo(
     elements,
@@ -9,7 +15,10 @@ export const animateStaggerFadeUp = (elements, delay = 0.3, stagger = 0.2) => {
   );
 };
 
-export const animateScaleIn = (element, delay = 0.3) => {
+export const animateScaleIn = (
+  element: AnimationTarget,
+  delay = 0.3
+): void => {
   if (!element) return;
   gsap.fromTo(
     element,

@@ -1,4 +1,32 @@
-export const personalInfo = {
+export interface PersonalInfo {
+  name: string;
+  role: string;
+  role_description: string;
+  bio: string;
+  email: string;
+  github: string;
+  linkedin: string;
+  image: string;
+  cv: string;
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  tech: string[];
+  github: string;
+  live: string;
+  image: string;
+}
+
+export interface Experience {
+  role: string;
+  company: string;
+  period: string;
+  description: string;
+}
+
+export const personalInfo: PersonalInfo = {
   name: "Yahia Mohamed",
   role: "Junior Software Engineer",
   role_description: "Software Engineer at Geidea",
@@ -10,7 +38,7 @@ export const personalInfo = {
   cv:"/Yahia_Mohamed_resume.pdf",
 };
 
-export const projects = [
+export const projects: Project[] = [
   {
     title: "Thotron – AI-NVC (Graduation Project – Grade: A+)",
     description:
@@ -68,7 +96,7 @@ export const projects = [
 
 ];
 
-export const experience = [
+export const experience: Experience[] = [
   {
     role: "Software Engineer",
     company: "Geidea",

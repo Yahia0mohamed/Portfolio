@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useEffect, useRef, useState } from "react";
 import { Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import { gsap } from "gsap";
@@ -5,21 +7,22 @@ import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 import { personalInfo } from "../../data/portfolio";
 
-gsap.registerPlugin(ScrollToPlugin);
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollToPlugin);
+}
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
 
   // Refs for animations
-  const headerRef = useRef(null);
-  const logoRef = useRef(null);
-  const navItemsRef = useRef([]);
-  const socialLinksRef = useRef([]);
-  const mobileMenuRef = useRef(null);
-  const hamburgerRef = useRef(null);
-  const backgroundRef = useRef(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const logoRef = useRef<HTMLDivElement>(null);
+  const navItemsRef = useRef<(HTMLButtonElement | null)[]>([]);
+  const socialLinksRef = useRef<(HTMLAnchorElement | null)[]>([]);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const hamburgerRef = useRef<HTMLButtonElement>(null);
+  const backgroundRef = useRef<HTMLDivElement>(null);
 
   const menuItems = [
     { name: "Home", href: "#home" },
@@ -36,137 +39,145 @@ const Header = () => {
   ];
 
   useEffect(() => {
-    const initAnimations = () => {
-      // Initial states
-      gsap.set(headerRef.current, { y: -80, opacity: 0, scale: 0.9 });
-      gsap.set(logoRef.current, { scale: 0, rotation: -120 });
-      gsap.set(navItemsRef.current, { y: -20, opacity: 0 });
-      gsap.set(socialLinksRef.current, { scale: 0, rotation: 90 });
+    // Initial states
+    gsap.set(headerRef.current, { y: -80, opacity: 0, scale: 0.9 });
+    gsap.set(logoRef.current, { scale: 0, rotation: -120 });
+    gsap.set(navItemsRef.current, { y: -20, opacity: 0 });
+    gsap.set(socialLinksRef.current, { scale: 0, rotation: 90 });
 
-      // Faster entrance timeline
-      const tl = gsap.timeline({ delay: 0.2 }); // smaller delay
+    // Entrance timeline
+    const tl = gsap.timeline({ delay: 0.2 });
 
-      tl.to(headerRef.current, {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.6, // was 1.2
-        ease: "power3.out",
-      })
-        .to(
-          logoRef.current,
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.4, // was 0.8
-            ease: "back.out(1.4)",
-          },
-          "-=0.4"
-        ) // starts earlier
-        .to(
-          navItemsRef.current,
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.4, // was 0.6
-            stagger: 0.08, // faster stagger
-            ease: "power2.out",
-          },
-          "-=0.3"
-        )
-        .to(
-          socialLinksRef.current,
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.3, // was 0.5
-            stagger: 0.08,
-            ease: "back.out(1.4)",
-          },
-          "-=0.25"
-        );
+    tl.to(headerRef.current, {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      duration: 0.6,
+      ease: "power3.out",
+    })
+      .to(
+        logoRef.current,
+        {
+          scale: 1,
+          rotation: 0,
+          duration: 0.4,
+          ease: "back.out(1.4)",
+        },
+        "-=0.4"
+      )
+      .to(
+        navItemsRef.current,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.4,
+          stagger: 0.08,
+          ease: "power2.out",
+        },
+        "-=0.3"
+      )
+      .to(
+        socialLinksRef.current,
+        {
+          scale: 1,
+          rotation: 0,
+          duration: 0.3,
+          stagger: 0.08,
+          ease: "back.out(1.4)",
+        },
+        "-=0.25"
+      );
 
-      setupScrollAnimations();
-      setupHoverAnimations();
-    };
-
-    initAnimations();
-  }, []);
-
-  const setupScrollAnimations = () => {
+    // Scroll animations
+    let wasScrolled = false;
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const shouldBeScrolled = scrollY > 50;
+      const shouldBeScrolled = window.scrollY > 50;
+      if (shouldBeScrolled === wasScrolled) return;
+      wasScrolled = shouldBeScrolled;
 
-      if (shouldBeScrolled !== isScrolled) {
-        setIsScrolled(shouldBeScrolled);
+      gsap.to(backgroundRef.current, {
+        backgroundColor: shouldBeScrolled
+          ? "rgba(9, 8, 7, 0.95)"
+          : "rgba(9, 8, 7, 0.80)",
+        borderColor: shouldBeScrolled
+          ? "rgba(86, 92, 69, 0.5)"
+          : "rgba(86, 92, 69, 0.3)",
+        duration: 0.4,
+        ease: "power2.out",
+      });
 
-        gsap.to(backgroundRef.current, {
-          backgroundColor: shouldBeScrolled
-            ? "rgba(9, 8, 7, 0.95)"
-            : "rgba(9, 8, 7, 0.80)",
-          borderColor: shouldBeScrolled
-            ? "rgba(86, 92, 69, 0.5)"
-            : "rgba(86, 92, 69, 0.3)",
-          duration: 0.4,
-          ease: "power2.out",
-        });
-
-        gsap.to(headerRef.current, {
-          scale: shouldBeScrolled ? 0.95 : 1,
-          y: shouldBeScrolled ? 8 : 0,
-          duration: 0.4,
-          ease: "power2.out",
-        });
-      }
+      gsap.to(headerRef.current, {
+        scale: shouldBeScrolled ? 0.95 : 1,
+        y: shouldBeScrolled ? 8 : 0,
+        duration: 0.4,
+        ease: "power2.out",
+      });
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  };
 
-  const setupHoverAnimations = () => {
-    // Nav item hover
+    // Hover animations
+    const cleanups: (() => void)[] = [];
+
     navItemsRef.current.forEach((item) => {
       if (!item) return;
       const underline = item.querySelector(".nav-underline");
 
-      item.addEventListener("mouseenter", () => {
+      const onEnter = () => {
         gsap.to(item, { y: -2, duration: 0.3, ease: "power2.out" });
         gsap.to(underline, { scaleX: 1, duration: 0.3, ease: "power2.out" });
-      });
+      };
 
-      item.addEventListener("mouseleave", () => {
+      const onLeave = () => {
         gsap.to(item, { y: 0, duration: 0.3, ease: "power2.out" });
         if (!item.classList.contains("active")) {
           gsap.to(underline, { scaleX: 0, duration: 0.3, ease: "power2.out" });
         }
+      };
+
+      item.addEventListener("mouseenter", onEnter);
+      item.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        item.removeEventListener("mouseenter", onEnter);
+        item.removeEventListener("mouseleave", onLeave);
       });
     });
 
-    // Social links hover
     socialLinksRef.current.forEach((link) => {
       if (!link) return;
 
-      link.addEventListener("mouseenter", () => {
+      const onEnter = () => {
         gsap.to(link, {
           scale: 1.2,
           rotation: 10,
           duration: 0.3,
           ease: "back.out(1.7)",
         });
-      });
+      };
 
-      link.addEventListener("mouseleave", () => {
+      const onLeave = () => {
         gsap.to(link, {
           scale: 1,
           rotation: 0,
           duration: 0.3,
           ease: "back.out(1.7)",
         });
+      };
+
+      link.addEventListener("mouseenter", onEnter);
+      link.addEventListener("mouseleave", onLeave);
+      cleanups.push(() => {
+        link.removeEventListener("mouseenter", onEnter);
+        link.removeEventListener("mouseleave", onLeave);
       });
     });
-  };
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cleanups.forEach((cleanup) => cleanup());
+      tl.kill();
+    };
+  }, []);
 
   const toggleMobileMenu = () => {
     const newState = !isMenuOpen;
@@ -189,12 +200,14 @@ const Header = () => {
         opacity: 0,
         y: -20,
         duration: 0.2,
-        onComplete: () => gsap.set(mobileMenuRef.current, { display: "none" }),
+        onComplete: () => {
+          gsap.set(mobileMenuRef.current, { display: "none" });
+        },
       });
     }
   };
 
-  const handleNavClick = (href, itemName) => {
+  const handleNavClick = (href: string, itemName: string) => {
     setActiveSection(itemName.toLowerCase());
     const targetElement = document.querySelector(href);
     if (targetElement) {
@@ -219,6 +232,7 @@ const Header = () => {
     max-w-6xl"
       >
         <div
+          ref={backgroundRef}
           className="bg-bg/80 text-txt relative
   w-full
   px-4 py-3
@@ -250,7 +264,9 @@ const Header = () => {
               {menuItems.map((item, index) => (
                 <button
                   key={item.name}
-                  ref={(el) => (navItemsRef.current[index] = el)}
+                  ref={(el) => {
+                    navItemsRef.current[index] = el;
+                  }}
                   onClick={() => handleNavClick(item.href, item.name)}
                   className={`relative text-text/70 hover:text-text transition-colors duration-300 py-2 ${
                     activeSection === item.name.toLowerCase()
@@ -277,7 +293,9 @@ const Header = () => {
                   return (
                     <a
                       key={social.label}
-                      ref={(el) => (socialLinksRef.current[index] = el)}
+                      ref={(el) => {
+                        socialLinksRef.current[index] = el;
+                      }}
                       href={social.href}
                       className="p-2 rounded-lg bg-s/20 text-t/60 hover:text-p hover:bg-a/20 transition-all duration-300"
                     >
