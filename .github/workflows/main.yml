@@ -1,3 +1,4 @@
+
 name: Build & Package
 
 on:
@@ -55,6 +56,13 @@ jobs:
           NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
         run: npm run build
 
+      - name: Verify static export
+        run: |
+          set -euo pipefail
+          test -d out
+          test -f out/index.html
+          echo "Static export verified."
+
       - name: Create packages
         id: package
         env:
@@ -63,11 +71,6 @@ jobs:
           BUILD_EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
-
-          test -d out || {
-            echo "Static export directory 'out' not found."
-            exit 1
-          }
 
           NAME="portfolio-${GITHUB_RUN_NUMBER}-${GITHUB_SHA::7}"
 
@@ -99,6 +102,14 @@ jobs:
             ${{ steps.package.outputs.name }}.tar.gz
           if-no-files-found: error
           retention-days: 30
+
+      # Production deployment only
+      - name: Deploy to Cloudflare Workers
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
   release:
     name: Publish GitHub Release
