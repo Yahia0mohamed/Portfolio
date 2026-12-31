@@ -66,9 +66,9 @@ const Projects = () => {
                 />
               )}
             </div>
-            <div className="p-6 flex flex-col flex-grow">
+            <div className="p-6 flex flex-col grow">
               <h3 className="text-xl font-semibold text-a">{project.title}</h3>
-              <p className="mt-3 text-s flex-grow">{project.description}</p>
+              <p className="mt-3 text-s grow">{project.description}</p>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {project.tech?.map((tech, i) => (
